@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Destructuring Demo</title>
+</head>
+<body>
+  <script>
+    // simulated API response
+    const fakeData = {
+      location: { name: "PAGADIAN CITY,SANTA MARI. ROXAS STREET, GLORIA'S TAILORING" },
+      current: {
+        temp_c: 30,
+        condition: {
+          text: "RED RAINFALL",
+        },
+      },
+    };
+
+    // nested destructuring
+    const {
+      location: { name },
+      current: {
+        temp_c,
+        condition: { text },
+      },
+    } = fakeData;
+
+    console.log(`Weather in ${name}: ${temp_c}°C and ${text}`);
+  </script>
+</body>
+</html>
